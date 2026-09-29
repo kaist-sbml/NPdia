@@ -62,6 +62,39 @@ def _extract_qualifier(block, name):
     return re.sub(r"\s+", " ", raw).strip()
 
 
+_AMINO_ACIDS = set("ACDEFGHIKLMNPQRSTVWY")
+
+
+def _norm_id(value):
+    """
+    Strip all whitespace from an identifier.
+
+    GenBank wraps long qualifier values across lines, and _extract_qualifier
+    rejoins them with a single space. That is right for prose such as
+    /product=, but antiSMASH identifiers (/locus_tag=, /gene=) wrap at
+    arbitrary points, so the same value can come back as "ABC DEF" in one
+    feature and "ABCDEF" in another. Real gene names never contain spaces,
+    so removing them makes the two forms comparable.
+    """
+    if not value:
+        return None
+    return re.sub(r"\s+", "", value)
+
+
+def _is_protein_sequence(value):
+    """
+    True when a /gene= value is really a translation fragment.
+
+    Some MIBiG records carry the protein sequence in /gene= instead of a
+    gene name (e.g. BGC0000450 trsJ). Such a value is long, all upper case
+    and made only of amino-acid letters.
+    """
+    if not value:
+        return False
+    s = value.strip()
+    return len(s) >= 20 and s.isupper() and all(c in _AMINO_ACIDS for c in s)
+
+
 def _extract_all_qualifiers(block, name):
     """Return a list of all values for /name= in block (joined as above)."""
     pattern = re.compile(
@@ -178,11 +211,14 @@ def parse_gbk(gbk_path):
 
         # gene name — prefer /gene=, fall back to /locus_tag=, then /protein_id=
         locus_tag = _extract_qualifier(block, "locus_tag")
-        gene_name = _extract_qualifier(block, "gene")
+        raw_gene = _extract_qualifier(block, "gene")
+        protein_id = _extract_qualifier(block, "protein_id")
+
+        gene_name = raw_gene
         if gene_name is None:
             gene_name = locus_tag
         if gene_name is None:
-            gene_name = _extract_qualifier(block, "protein_id")
+            gene_name = protein_id
 
         # gene_kind
         gene_kind = _extract_qualifier(block, "gene_kind")
@@ -194,12 +230,24 @@ def parse_gbk(gbk_path):
         # product
         product = _extract_qualifier(block, "product")
 
+        # A malformed /gene= holding a translation is useless as a label;
+        # fall back to a real name. Domain linking still uses the raw value.
+        if _is_protein_sequence(gene_name):
+            for fallback in (locus_tag, product, protein_id):
+                if fallback and not _is_protein_sequence(fallback):
+                    gene_name = fallback
+                    break
+
         # gene_functions (all values)
         gene_functions = _extract_all_qualifiers(block, "gene_functions")
 
         genes.append({
             "gene":           gene_name,
             "locus_tag":      locus_tag,   # always stored for aSDomain linking
+            # Every identifier this CDS may be referenced by, whitespace-normalized.
+            "_match_keys":    {k for k in (_norm_id(raw_gene),
+                                           _norm_id(locus_tag),
+                                           _norm_id(protein_id)) if k},
             "start":          start,
             "end":            end,
             "strand":         strand,
@@ -215,11 +263,11 @@ def parse_gbk(gbk_path):
     # locus_tag used in antiSMASH aSDomain features.
     gene_by_name = {}
     for g in genes:
-        if g["gene"]:
-            gene_by_name[g["gene"]] = g
-        lt = g.get("locus_tag")
-        if lt and lt not in gene_by_name:
-            gene_by_name[lt] = g
+        for key in g["_match_keys"]:
+            gene_by_name.setdefault(key, g)
+        display = _norm_id(g["gene"])
+        if display:
+            gene_by_name.setdefault(display, g)
 
     for feat_type, raw_loc, block in feat_blocks:
         if feat_type != "aSDomain":
@@ -236,6 +284,7 @@ def parse_gbk(gbk_path):
         if parent is None:
             parent = _extract_qualifier(block, "protein_id")
 
+        parent = _norm_id(parent)
         if not parent or parent not in gene_by_name:
             continue
 
@@ -267,12 +316,12 @@ def parse_gbk(gbk_path):
         start, end, _ = parse_location(raw_loc)
         if start is None:
             continue
-        locus_tags = _extract_all_qualifiers(block, "locus_tags")
-        domain_ids = _extract_all_qualifiers(block, "domains")
+        locus_tags = {_norm_id(v) for v in _extract_all_qualifiers(block, "locus_tags")}
+        domain_ids = {_norm_id(v) for v in _extract_all_qualifiers(block, "domains")}
         asmodule_list.append({
             "start":      start,
             "locus_tags": locus_tags,
-            "domain_ids": set(domain_ids),
+            "domain_ids": domain_ids,
         })
 
     # For each gene, collect its aSModules, sort N→C, build domain_id → module_idx
@@ -280,17 +329,17 @@ def parse_gbk(gbk_path):
     # antiSMASH consistently uses the locus_tag in /locus_tags= even when the
     # CDS has a separate /gene= qualifier (e.g. SACE_0721 vs eryAI).
     for g in genes:
-        gname = g["gene"]
-        lt    = g.get("locus_tag")
-        if not gname and not lt:
+        keys = set(g["_match_keys"])
+        display = _norm_id(g["gene"])
+        if display:
+            keys.add(display)
+        if not keys:
             continue
         # Forward strand: ascending genomic position = N→C protein order.
         # Reverse strand: descending genomic position = N→C protein order.
         rev = g["strand"] == -1
         gene_modules = sorted(
-            [m for m in asmodule_list
-             if (gname and gname in m["locus_tags"])
-             or (lt    and lt    in m["locus_tags"])],
+            [m for m in asmodule_list if keys & m["locus_tags"]],
             key=lambda m: -m["start"] if rev else m["start"],
         )
         if not gene_modules:
@@ -300,10 +349,14 @@ def parse_gbk(gbk_path):
             for did in mod["domain_ids"]:
                 domain_id_to_midx[did] = midx
         for dom in g["domains"]:
-            did = dom.get("domain_id")
+            did = _norm_id(dom.get("domain_id"))
             if did and did in domain_id_to_midx:
                 dom["module_idx"] = domain_id_to_midx[did]
         g["num_modules"] = len(gene_modules)
+
+    # Internal matching keys must not reach the published JSON
+    for g in genes:
+        g.pop("_match_keys", None)
 
     return total_length, genes
 

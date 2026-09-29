@@ -55564,7 +55564,7 @@
             "end": 3351,
             "strand": 1,
             "domain_id": "nrpspksdomains_STREPS4_RS11225_Condensation_Sta rter.1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -65773,7 +65773,7 @@
             "end": 68902,
             "strand": 1,
             "domain_id": "nrpspksdomains_AGZ15476.1_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -91549,7 +91549,7 @@
             "end": 3324,
             "strand": 1,
             "domain_id": "nrpspksdomains_AMYAL_RS0130210_Condensation_Sta rter.1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -91573,7 +91573,7 @@
             "end": 6459,
             "strand": 1,
             "domain_id": "nrpspksdomains_AMYAL_RS0130210_Condensation_DCL .1",
-            "module_idx": null
+            "module_idx": 1
           },
           {
             "type": "AMP-binding",
@@ -91637,7 +91637,7 @@
             "end": 15114,
             "strand": 1,
             "domain_id": "nrpspksdomains_AMYAL_RS0130210_Condensation_LCL .1",
-            "module_idx": null
+            "module_idx": 3
           },
           {
             "type": "AMP-binding",
@@ -91661,7 +91661,7 @@
             "end": 18111,
             "strand": 1,
             "domain_id": "nrpspksdomains_AMYAL_RS0130210_Condensation_LCL .2",
-            "module_idx": null
+            "module_idx": 4
           },
           {
             "type": "AMP-binding",
@@ -92387,7 +92387,7 @@
             "end": 6016,
             "strand": 1,
             "domain_id": "nrpspksdomains_AJV88375.1_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -102825,7 +102825,7 @@
             "end": 14541,
             "strand": 1,
             "domain_id": "nrpspksdomains_IH31_RS0100585_Condensation_LCL. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -102934,7 +102934,7 @@
             "end": 23681,
             "strand": 1,
             "domain_id": "nrpspksdomains_IH31_RS0100595_Condensation_LCL. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -102984,7 +102984,7 @@
             "end": 28270,
             "strand": 1,
             "domain_id": "nrpspksdomains_IH31_RS0100600_Condensation_LCL. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -103069,7 +103069,7 @@
             "end": 35307,
             "strand": 1,
             "domain_id": "nrpspksdomains_IH31_RS0100615_Condensation_DCL. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -104644,7 +104644,7 @@
             "end": 9550,
             "strand": -1,
             "domain_id": "nrpspksdomains_F583_RS01000000127205_Condensati on_LCL.1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -104652,7 +104652,7 @@
             "end": 8170,
             "strand": -1,
             "domain_id": "nrpspksdomains_F583_RS01000000127205_AMP-bindin g.1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "MT",
@@ -104761,7 +104761,7 @@
             "end": 21437,
             "strand": -1,
             "domain_id": "nrpspksdomains_F583_RS01000000127210_Condensati on_LCL.1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -104769,7 +104769,7 @@
             "end": 20063,
             "strand": -1,
             "domain_id": "nrpspksdomains_F583_RS01000000127210_AMP-bindin g.1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "PCP",
@@ -104785,7 +104785,7 @@
             "end": 18302,
             "strand": -1,
             "domain_id": "nrpspksdomains_F583_RS01000000127210_Condensati on_LCL.2",
-            "module_idx": null
+            "module_idx": 1
           },
           {
             "type": "AMP-binding",
@@ -104793,7 +104793,7 @@
             "end": 16937,
             "strand": -1,
             "domain_id": "nrpspksdomains_F583_RS01000000127210_AMP-bindin g.2",
-            "module_idx": null
+            "module_idx": 1
           },
           {
             "type": "PCP",
@@ -104871,7 +104871,7 @@
             "end": 31127,
             "strand": -1,
             "domain_id": "nrpspksdomains_F583_RS01000000127215_CAL_domain .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "ACP",
@@ -105307,7 +105307,7 @@
             "end": 26114,
             "strand": -1,
             "domain_id": "nrpspksdomains_B073_RS0123880_Condensation_LCL. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -105426,7 +105426,7 @@
             "end": 33758,
             "strand": 1,
             "domain_id": "nrpspksdomains_B073_RS0123900_Condensation_LCL. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -105450,7 +105450,7 @@
             "end": 36917,
             "strand": 1,
             "domain_id": "nrpspksdomains_B073_RS0123900_Condensation_LCL. 2",
-            "module_idx": null
+            "module_idx": 1
           },
           {
             "type": "AMP-binding",
@@ -108833,7 +108833,7 @@
             "end": 18634,
             "strand": 1,
             "domain_id": "nrpspksdomains_IF33_RS0114825_Condensation_LCL. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -108883,7 +108883,7 @@
             "end": 22721,
             "strand": 1,
             "domain_id": "nrpspksdomains_IF33_RS0114830_Condensation_LCL. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -109043,7 +109043,7 @@
             "end": 36009,
             "strand": -1,
             "domain_id": "nrpspksdomains_IF33_RS0114870_Heterocyclization .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -125904,7 +125904,7 @@
             "end": 59033,
             "strand": 1,
             "domain_id": "nrpspksdomains_STRAU_0349_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -130193,7 +130193,7 @@
             "end": 22774,
             "strand": -1,
             "domain_id": "nrpspksdomains_SLINC_0744_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -131224,7 +131224,7 @@
             "end": 9806,
             "strand": 1,
             "domain_id": "nrpspksdomains_ATY72525.1_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -148678,7 +148678,7 @@
             "end": 9568,
             "strand": 1,
             "domain_id": "nrpspksdomains_ctg1_orf1264_Condensation_Starte r.1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -159655,7 +159655,7 @@
             "end": 11334,
             "strand": -1,
             "domain_id": "nrpspksdomains_IF71_RS0139180_Condensation_LCL. 1",
-            "module_idx": null
+            "module_idx": 1
           },
           {
             "type": "AMP-binding",
@@ -159679,7 +159679,7 @@
             "end": 8199,
             "strand": -1,
             "domain_id": "nrpspksdomains_IF71_RS0139180_Condensation_LCL. 2",
-            "module_idx": null
+            "module_idx": 2
           },
           {
             "type": "AMP-binding",
@@ -177350,7 +177350,7 @@
             "end": 57357,
             "strand": -1,
             "domain_id": "nrpspksdomains_QBG38784.1_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -181758,7 +181758,7 @@
             "end": 48140,
             "strand": 1,
             "domain_id": "nrpspksdomains_ABB07_39195_Condensation_Starter .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -183076,7 +183076,7 @@
             "end": 9026,
             "strand": 1,
             "domain_id": "nrpspksdomains_SCATT_32630_Condensation_Starter .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -183488,7 +183488,7 @@
             "end": 17011,
             "strand": -1,
             "domain_id": "nrpspksdomains_AWH04_05480_Condensation_Starter .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -183790,7 +183790,7 @@
             "end": 5359,
             "strand": 1,
             "domain_id": "nrpspksdomains_EV45_RS28710_Condensation_Starte r.1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -184864,7 +184864,7 @@
             "end": 93743,
             "strand": -1,
             "domain_id": "nrpspksdomains_FKD65_RS04515_Heterocyclization. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -185211,7 +185211,7 @@
             "end": 13160,
             "strand": 1,
             "domain_id": "nrpspksdomains_ROTMU0001_0989_Condensation_Star ter.1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -186220,7 +186220,7 @@
             "end": 98220,
             "strand": -1,
             "domain_id": "nrpspksdomains_KZO11_19525_Condensation_Starter .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -188832,7 +188832,7 @@
             "end": 20903,
             "strand": 1,
             "domain_id": "nrpspksdomains_DMH02_027320_Condensation_Starte r.1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -190036,7 +190036,7 @@
             "end": 55539,
             "strand": -1,
             "domain_id": "nrpspksdomains_DMH18_08095_Condensation_Starter .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -191516,7 +191516,7 @@
             "end": 8113,
             "strand": -1,
             "domain_id": "nrpspksdomains_QKF54435.2_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -204838,7 +204838,7 @@
             "end": 6821,
             "strand": 1,
             "domain_id": "nrpspksdomains_YWY_RS21605_Condensation_Starter .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -205213,7 +205213,7 @@
             "end": 25570,
             "strand": -1,
             "domain_id": "nrpspksdomains_CGZ69_03795_Condensation_Starter .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -246023,7 +246023,7 @@
             "end": 10440,
             "strand": -1,
             "domain_id": "nrpspksdomains_SSIG_07966_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -256404,7 +256404,7 @@
             "end": 16442,
             "strand": 1,
             "domain_id": "nrpspksdomains_AEH41793.1_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -259727,7 +259727,7 @@
             "end": 1694,
             "strand": 1,
             "domain_id": "nrpspksdomains_AFO85453.1_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -262453,7 +262453,7 @@
             "end": 1722,
             "strand": 1,
             "domain_id": "nrpspksdomains_RHA1_ro02319_Condensation_Starte r.1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -266956,7 +266956,7 @@
             "end": 24454,
             "strand": 1,
             "domain_id": "nrpspksdomains_SSGG_00678_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -268358,7 +268358,7 @@
             "end": 12486,
             "strand": 1,
             "domain_id": "nrpspksdomains_AHH53506.1_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -272415,7 +272415,7 @@
         "num_modules": 2
       },
       {
-        "gene": "MIPLSYAQRRMWFINRFEGPSSTYNIPLLLRFHGSLDTAALRAAFQDVLV",
+        "gene": "trsJ",
         "locus_tag": null,
         "start": 13608,
         "end": 21665,
@@ -272428,7 +272428,73 @@
           "biosynthetic-additional (rule-based-clusters) PP-binding",
           "biosynthetic-additional (smcogs) SMCOG1002:AMP-dependent synthetase and ligase (Score: 394.8; E-value: 7.6e-120)"
         ],
-        "domains": []
+        "domains": [
+          {
+            "type": "Condensation",
+            "start": 20445,
+            "end": 21356,
+            "strand": -1,
+            "domain_id": "nrpspksdomains_MIPLSYAQRRMWFINRFEGPSSTYNIPLLLRF HGSLDTAALRAAFQDVLV_Condensation_Starter.1",
+            "module_idx": 0
+          },
+          {
+            "type": "AMP-binding",
+            "start": 18777,
+            "end": 19955,
+            "strand": -1,
+            "domain_id": "nrpspksdomains_MIPLSYAQRRMWFINRFEGPSSTYNIPLLLRF HGSLDTAALRAAFQDVLV_AMP-binding.1",
+            "module_idx": 0
+          },
+          {
+            "type": "PCP",
+            "start": 18210,
+            "end": 18413,
+            "strand": -1,
+            "domain_id": "nrpspksdomains_MIPLSYAQRRMWFINRFEGPSSTYNIPLLLRF HGSLDTAALRAAFQDVLV_PCP.1",
+            "module_idx": 0
+          },
+          {
+            "type": "Epimerization",
+            "start": 17244,
+            "end": 18155,
+            "strand": -1,
+            "domain_id": "nrpspksdomains_MIPLSYAQRRMWFINRFEGPSSTYNIPLLLRF HGSLDTAALRAAFQDVLV_Epimerization.1",
+            "module_idx": 0
+          },
+          {
+            "type": "TIGR01720",
+            "start": 16710,
+            "end": 17204,
+            "strand": -1,
+            "domain_id": "nrpspksdomains_MIPLSYAQRRMWFINRFEGPSSTYNIPLLLRF HGSLDTAALRAAFQDVLV_TIGR01720.1",
+            "module_idx": 0
+          },
+          {
+            "type": "Condensation",
+            "start": 15810,
+            "end": 16691,
+            "strand": -1,
+            "domain_id": "nrpspksdomains_MIPLSYAQRRMWFINRFEGPSSTYNIPLLLRF HGSLDTAALRAAFQDVLV_Cglyc.1",
+            "module_idx": 1
+          },
+          {
+            "type": "AMP-binding",
+            "start": 14181,
+            "end": 15317,
+            "strand": -1,
+            "domain_id": "nrpspksdomains_MIPLSYAQRRMWFINRFEGPSSTYNIPLLLRF HGSLDTAALRAAFQDVLV_AMP-binding.2",
+            "module_idx": 1
+          },
+          {
+            "type": "PCP",
+            "start": 13665,
+            "end": 13859,
+            "strand": -1,
+            "domain_id": "nrpspksdomains_MIPLSYAQRRMWFINRFEGPSSTYNIPLLLRF HGSLDTAALRAAFQDVLV_PCP.2",
+            "module_idx": 1
+          }
+        ],
+        "num_modules": 2
       },
       {
         "gene": "trsK",
@@ -273821,7 +273887,7 @@
             "end": 13430,
             "strand": -1,
             "domain_id": "nrpspksdomains_AGN74876.1_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -278072,7 +278138,7 @@
             "end": 9088,
             "strand": -1,
             "domain_id": "nrpspksdomains_OK006_RS36465_Condensation_Start er.1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -289556,7 +289622,7 @@
             "end": 24960,
             "strand": 1,
             "domain_id": "nrpspksdomains_DBP21_21655_Condensation_Starter .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -293500,7 +293566,7 @@
             "end": 19356,
             "strand": 1,
             "domain_id": "nrpspksdomains_QDJ74273.1_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -297756,7 +297822,7 @@
             "end": 12314,
             "strand": 1,
             "domain_id": "nrpspksdomains_AMK27_13910_Condensation_Starter .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -300735,7 +300801,7 @@
             "end": 18819,
             "strand": 1,
             "domain_id": "nrpspksdomains_DMA15_34330_Condensation_Starter .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -310951,7 +311017,7 @@
             "end": 22504,
             "strand": -1,
             "domain_id": "nrpspksdomains_FM076_21195_Condensation_Starter .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -311204,7 +311270,7 @@
             "end": 12329,
             "strand": -1,
             "domain_id": "nrpspksdomains_UEF20592.1_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -312887,7 +312953,7 @@
             "end": 34323,
             "strand": -1,
             "domain_id": "nrpspksdomains_AGRA3207_002706_Condensation_LCL .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -312911,7 +312977,7 @@
             "end": 31143,
             "strand": -1,
             "domain_id": "nrpspksdomains_AGRA3207_002706_Condensation_LCL .2",
-            "module_idx": null
+            "module_idx": 1
           },
           {
             "type": "AMP-binding",
@@ -312961,7 +313027,7 @@
             "end": 45035,
             "strand": -1,
             "domain_id": "nrpspksdomains_AGRA3207_002707_Condensation_LCL .1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
@@ -312985,7 +313051,7 @@
             "end": 41834,
             "strand": -1,
             "domain_id": "nrpspksdomains_AGRA3207_002707_Heterocyclizatio n.1",
-            "module_idx": null
+            "module_idx": 1
           },
           {
             "type": "AMP-binding",
@@ -313009,7 +313075,7 @@
             "end": 37436,
             "strand": -1,
             "domain_id": "nrpspksdomains_AGRA3207_002707_Condensation_LCL .2",
-            "module_idx": null
+            "module_idx": 2
           },
           {
             "type": "AMP-binding",
@@ -313067,7 +313133,7 @@
             "end": 51343,
             "strand": -1,
             "domain_id": "nrpspksdomains_AGRA3207_002708_Condensation_DCL .1",
-            "module_idx": null
+            "module_idx": 1
           },
           {
             "type": "PCP",
@@ -313083,7 +313149,7 @@
             "end": 49348,
             "strand": -1,
             "domain_id": "nrpspksdomains_AGRA3207_002708_Condensation_DCL .2",
-            "module_idx": null
+            "module_idx": 2
           },
           {
             "type": "AMP-binding",
@@ -316538,7 +316604,7 @@
             "end": 12703,
             "strand": 1,
             "domain_id": "nrpspksdomains_QBA57735.1_Condensation_Starter. 1",
-            "module_idx": null
+            "module_idx": 0
           },
           {
             "type": "AMP-binding",
