@@ -1,6 +1,7 @@
 data/raw/mibig_gbk_4.0
 node_modules/
 .next/
+/outputs/
 .env
 .env.local
 # Python

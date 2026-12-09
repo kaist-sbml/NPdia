@@ -14,8 +14,6 @@ carries an explicit Text ("@") number format on the same column.
 
 import csv
 import os
-import re
-from datetime import datetime
 
 import openpyxl
 from openpyxl.utils import get_column_letter
@@ -23,7 +21,9 @@ from openpyxl.utils import get_column_letter
 from convert_to_json import (
     DATA_SHEETS,
     EXCLUDED_BGCS,
+    INPUT_FILE,
     KOREAN_RE,
+    ROOT_DIR,
     capitalize_compound_name,
     extract_bgc_number,
     fix_datetime_product_id,
@@ -32,13 +32,6 @@ from convert_to_json import (
     safe_str,
 )
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-ROOT_DIR = os.path.dirname(SCRIPT_DIR)
-
-INPUT_FILE = os.path.join(
-    ROOT_DIR, "data", "raw",
-    "T1PKS, NRPS biosynthesis pathway collection_260907.xlsx",
-)
 OUT_DIR = os.path.join(ROOT_DIR, "data", "processed")
 CSV_PATH = os.path.join(OUT_DIR, "T1PKS_NRPS_pathways.csv")
 XLSX_PATH = os.path.join(OUT_DIR, "T1PKS_NRPS_pathways.xlsx")
@@ -66,8 +59,8 @@ def clean(val):
     return s
 
 
-def collect_rows():
-    wb = openpyxl.load_workbook(INPUT_FILE, read_only=True, data_only=True)
+def collect_rows(input_file=INPUT_FILE):
+    wb = openpyxl.load_workbook(input_file, read_only=True, data_only=True)
 
     out = []
     excluded_rows = 0
@@ -115,16 +108,16 @@ def collect_rows():
     return out
 
 
-def write_csv(rows):
-    os.makedirs(OUT_DIR, exist_ok=True)
-    with open(CSV_PATH, "w", encoding="utf-8-sig", newline="") as fh:
+def write_csv(rows, path=CSV_PATH):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.writer(fh, quoting=csv.QUOTE_NONNUMERIC)
         w.writerow(HEADERS)
         w.writerows(rows)
-    print(f"Wrote {CSV_PATH}")
+    print(f"Wrote {path}")
 
 
-def write_xlsx(rows):
+def write_xlsx(rows, path=XLSX_PATH):
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "Pathways"
@@ -138,8 +131,9 @@ def write_xlsx(rows):
         cell.number_format = "@"
 
     ws.freeze_panes = "A2"
-    wb.save(XLSX_PATH)
-    print(f"Wrote {XLSX_PATH}")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    wb.save(path)
+    print(f"Wrote {path}")
 
 
 if __name__ == "__main__":

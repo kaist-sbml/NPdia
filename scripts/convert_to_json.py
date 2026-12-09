@@ -16,10 +16,11 @@ import json
 import re
 import openpyxl
 from datetime import datetime
-from collections import OrderedDict
+from pathlib import Path
 
-INPUT_FILE = "data/raw/T1PKS, NRPS biosynthesis pathway collection_260907.xlsx"
-OUTPUT_FILE = "data/normalized/biosynthesis_pathways.json"
+ROOT_DIR = Path(__file__).resolve().parents[1]
+INPUT_FILE = ROOT_DIR / "data/raw/T1PKS, NRPS biosynthesis pathway collection_261209.xlsx"
+OUTPUT_FILE = ROOT_DIR / "data/normalized/biosynthesis_pathways.json"
 
 HEADERS = [
     "MIBiG entry", "Compound name", "Class", "Order",
@@ -238,24 +239,32 @@ def process_sheet(ws, sheet_name):
     return bgcs
 
 
-def build_database():
-    wb = openpyxl.load_workbook(INPUT_FILE, read_only=True)
-    
+def build_database(input_file=INPUT_FILE, output_file=OUTPUT_FILE):
+    wb = openpyxl.load_workbook(input_file, read_only=True, data_only=True)
     all_bgcs = []
-    for sheet_name in DATA_SHEETS:
-        if sheet_name in wb.sheetnames:
+    try:
+        for sheet_name in DATA_SHEETS:
+            if sheet_name not in wb.sheetnames:
+                raise ValueError(f"Missing pathway sheet: {sheet_name}")
             ws = wb[sheet_name]
+            header = next(ws.values, ())[:len(HEADERS)]
+            if list(header) != HEADERS:
+                raise ValueError(f"Unexpected pathway columns in sheet '{sheet_name}'")
             bgcs = process_sheet(ws, sheet_name)
             all_bgcs.extend(bgcs)
             print(f"Sheet '{sheet_name}': {len(bgcs)} BGC pathways extracted")
-    
-    wb.close()
+    finally:
+        wb.close()
 
     # Drop excluded entries before computing metadata so the counts stay in sync
     dropped = [b["mibig_id"] for b in all_bgcs if b["mibig_id"] in EXCLUDED_BGCS]
     all_bgcs = [b for b in all_bgcs if b["mibig_id"] not in EXCLUDED_BGCS]
     if dropped:
         print(f"Excluded {len(dropped)} BGC(s): {', '.join(sorted(dropped))}")
+
+    ids = [b["mibig_id"] for b in all_bgcs]
+    if not ids or len(set(ids)) != len(ids):
+        raise ValueError("Expected a nonempty collection of unique MIBiG entries")
 
     # Publication clean-up: drop Korean curation notes, capitalize compound names
     stripped = 0
@@ -296,10 +305,10 @@ def build_database():
         "pathways": {b["mibig_id"]: b for b in all_bgcs}
     }
     
-    with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
+    with open(output_file, 'w', encoding='utf-8') as f:
         json.dump(database, f, ensure_ascii=False, indent=2)
     
-    print(f"\nDatabase saved: {OUTPUT_FILE}")
+    print(f"\nDatabase saved: {output_file}")
     print(f"Total BGCs: {len(all_bgcs)}")
     print(f"Total steps: {sum(len(b['steps']) for b in all_bgcs)}")
     

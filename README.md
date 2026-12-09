@@ -16,3 +16,16 @@ All entries are curated from primary literature and validated using an AI-assist
 - **Gene-to-reaction mapping** with domain-level annotation (including inactive, missing, transAT, and iterative states)
 - **Search and filter** by class, organism, or compound
 - **Full dataset download** for downstream analysis and reuse (e.g., machine-learning training, retrobiosynthetic prediction)
+
+## Refresh the pathway database
+
+From the project root, run `py scripts/refresh_database.py` on Windows, or
+`python3 scripts/refresh_database.py` on Linux/macOS. The script uses Python
+with `openpyxl` and defaults to the 261209 curation workbook in `data/raw`.
+Pass a quoted workbook path as the final argument to use a later revision.
+
+The command rebuilds the normalized pathway JSON, the processed CSV and XLSX,
+and the CSV and JSON served by the Download page. It applies the existing
+publication exclusions and checks step counts per entry before replacing files.
+Species, gene loci, MIBiG links, and the supplemental GenBank ZIP have separate
+sources. Rebuild the site to update pre-rendered pages.
