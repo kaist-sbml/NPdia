@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { downloadPageEnabled } from "@/lib/downloads";
 
 // ── Data helpers (server-side only, runs at build time) ───────────────────────
 
@@ -108,7 +109,8 @@ export default function AboutPage() {
               Actinomycetota contribute 51% of all bacterial BGCs, and T1PKS and NRPS represent 42% of Actinomycetota BGCs — yet the biochemical intermediates they produce have never been systematically represented. NPdia fills this gap by linking each enzymatic domain to its chemical outcome, making genotype–phenotype relationships explicit at domain resolution.
             </p>
             <p style={{ fontSize: "17px", lineHeight: 1.8, color: "#444" }}>
-              All entries are curated from primary literature and validated using an AI-assisted pipeline integrated with BGC GenBank files. The full dataset — step-by-step SMILES, tabular reaction data, and source GenBank files — is freely downloadable for use in pathway engineering, machine learning, and drug discovery.
+              All entries are curated from primary literature and validated using an AI-assisted pipeline integrated with BGC GenBank files.
+              {downloadPageEnabled && " The full dataset — step-by-step SMILES, tabular reaction data, and source GenBank files — is freely downloadable for use in pathway engineering, machine learning, and drug discovery."}
             </p>
           </div>
         </div>
@@ -121,7 +123,7 @@ export default function AboutPage() {
           <li>Step-by-step SMILES for every biosynthetic intermediate</li>
           <li>Gene-to-reaction mapping with domain-level annotation (including inactive, missing, transAT, and iterative states)</li>
           <li>Search and filter by class, organism, or compound</li>
-          <li>Full dataset download for downstream analysis and reuse (e.g., machine-learning training, retrobiosynthesis prediction)</li>
+          {downloadPageEnabled && <li>Full dataset download for downstream analysis and reuse (e.g., machine-learning training, retrobiosynthesis prediction)</li>}
         </ul>
       </section>
 

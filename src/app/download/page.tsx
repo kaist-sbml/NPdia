@@ -1,3 +1,6 @@
+import { notFound } from "next/navigation";
+import { downloadPageEnabled } from "@/lib/downloads";
+
 const files = [
   {
     name: "T1PKS_NRPS_pathways_v1.csv",
@@ -29,6 +32,8 @@ const files = [
 ];
 
 export default function DownloadPage() {
+  if (!downloadPageEnabled) notFound();
+
   return (
     <div style={{ maxWidth: "100%" }}>
       <h2 className="page-heading">Download</h2>

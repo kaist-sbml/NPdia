@@ -1,3 +1,5 @@
+import { downloadPageEnabled } from "@/lib/downloads";
+
 export const metadata = {
   title: "Help | NPdia",
   description: "NPdia documentation, column descriptions, and SMILES notation guide",
@@ -301,8 +303,11 @@ export default function HelpPage() {
       {/* ── Downloading Data ──────────────────────────────────────────── */}
       <h2 style={S.h2}>Downloading Data</h2>
       <p style={S.p}>
-        The full NPdia dataset is available for download from the{" "}
-        <a href="/download" style={{ color: "#6464dc" }}>Download</a> page in CSV format (.csv) or JSON format (.json).
+        {downloadPageEnabled ? (
+          <>The full NPdia dataset is available for download from the{" "}
+            <a href="/download" style={{ color: "#6464dc" }}>Download</a> page in CSV format (.csv) or JSON format (.json).
+          </>
+        ) : "The Download page is temporarily unavailable."}
       </p>
       <p style={S.p}>
         The downloaded file contains all pathway entries with the following columns: MIBiG ID,

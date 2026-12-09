@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { downloadPageEnabled } from "@/lib/downloads";
 
 const navLinks: { label: string; href: string; disabled?: boolean }[] = [
   { label: "About", href: "/" },
   { label: "Repository", href: "/repository" },
-  { label: "Download", href: "/download" },
+  { label: "Download", href: "/download", disabled: !downloadPageEnabled },
   { label: "Help", href: "/help" },
 ];
 
@@ -28,6 +29,8 @@ export default function Header() {
               return (
                 <span
                   key={href}
+                  role="link"
+                  aria-disabled="true"
                   className="header-nav-link"
                   style={{
                     fontWeight: 400,
