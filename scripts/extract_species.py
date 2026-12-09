@@ -21,6 +21,11 @@ GBK_DIR     = "data/raw/mibig_gbk_4.0"
 OUTPUT_FILE = "data/normalized/species.json"
 
 
+def normalize_organism_name(name):
+    """Use 'sp.' for the standalone abbreviation, preserving strain identifiers."""
+    return re.sub(r'(?<!\S)sp(?!\S)', 'sp.', name)
+
+
 def parse_gbk(path):
     """Return (organism, taxonomy_list) from a GenBank file header."""
     organism = None
@@ -32,7 +37,7 @@ def parse_gbk(path):
     # SOURCE line  → full organism name including strain
     m = re.search(r'^SOURCE\s+(.+)', text, re.MULTILINE)
     if m:
-        organism = m.group(1).strip()
+        organism = normalize_organism_name(m.group(1).strip())
 
     # ORGANISM block:
     #   line 1  → species name (same as SOURCE, we already have it)
